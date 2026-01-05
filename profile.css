@@ -1,0 +1,378 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+  text-transform: capitalize;
+}
+body {
+  background-color: navy;
+}
+body::selection{
+  color: white;
+  background-color: black;
+}
+.outter{
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+ nav {
+  height: 50px;
+  color: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: black;
+  position: fixed;
+  width: 100%;
+  z-index: 1;
+  
+}
+nav > h1 > span {
+  color: rgb(19, 159, 214);
+}
+li > a {
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+}
+li > a:active {
+  color: rgb(19, 159, 214);
+}
+ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 100px;
+  cursor: pointer;
+}
+li {
+  position: relative;
+}
+li::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  background-color: rgb(19, 159, 214);
+  transition: all 0.5s ease;
+}
+li:hover::after {
+  width: 100%;
+  left: 0;
+  right: unset;
+}
+#home {
+ height: 650px;
+ width: 100%;
+  
+ 
+  display: flex;
+}
+.left {
+  flex-basis: 50%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 20px;
+  position: relative;
+  align-items: center;
+}
+.intro{
+  position: relative;
+}
+.intro > p {
+  font-size: 30px;
+  text-align: justify;
+  font-weight: bold;
+}
+.media {
+  
+  position: absolute;
+  top: 500px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.intro > p > span {
+  color: rgb(19, 159, 214);
+  white-space: nowrap;
+  margin-left: 5px;
+  display: inline-block;
+  position: absolute;
+  animation: char 4s steps(20)  infinite;
+  overflow: hidden;
+  
+  border-right: 2px solid white;
+}
+@keyframes char{
+  0%{
+    width: 0;
+  }
+  50%{
+    width: 25ch;
+  }
+  100%{
+    width: 0;
+  }
+}
+.media > button:nth-child(1) {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.media>button:hover {
+    box-shadow: 0 0px 20px hotpink,
+   0 0px 40px hotpink;
+   transform: scale(1.1);
+}
+.media>button:active{
+  transform: scale(0.9);
+  box-shadow: none;
+}
+.media>button:nth-child(2){
+        height: 30px;
+        width: 150px;
+        padding: 5px;
+        background-color: transparent;
+        border: 1px solid white;
+        font-size: 20px;
+        transition: all 0.5s ease;
+        
+} 
+.media>button:nth-child(2) a{
+  color: white;
+  text-decoration: none;
+text-align: center;
+font-weight: bold;
+}
+a > img {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: sc 10s linear infinite;
+}
+
+.right {
+  flex-basis: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.right > .back {
+  height: 300px;
+  width: 300px;
+ animation: light 4s linear infinite;
+  border-radius: 50%;
+  background-color: #fff;
+  background-image: url(./media/gobidasan.jpeg);
+  background-size: cover;
+  cursor: pointer;
+  transition: all 0.5s linear;
+}
+@keyframes light{
+  0%{
+    box-shadow: 0 0 10px skyblue;
+  }
+  50%{
+    box-shadow: 0 0 20px violet,
+    0 0 40px skyblue;
+  }
+  100%{
+    box-shadow: 0 0 20px skyblue;
+  }
+}
+.right > .back:hover {
+  
+  transform: scale(1.05);
+}
+#skills{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    justify-content: space-evenly;
+    align-items: center;
+    position: relative;
+}
+.sk{
+    width: 100%;
+     display: flex;
+    justify-content: space-around;
+    align-items: center;
+  color: #D25353;
+    
+}
+.sk>.skill{
+    position: relative;
+  cursor: pointer;
+    height: 250px;
+    width: 250px;
+    transition: all 0.5s ease;
+    border-radius: 20%;
+  
+}
+.skill:hover{
+   box-shadow:   
+    0 0 20px rgba(19, 159, 214, 0.9),
+    0 0 40px rgba(19, 159, 214, 0.7);
+}
+.skill>p{
+    position: absolute;
+    top: -50px;
+    transform: translate(-50% ,-50%);
+    left: 50%;
+   transition: all 0.5s ease;
+   opacity: 0;
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+    letter-spacing: 2px
+}
+.skill:hover p {
+    top: -70px;
+    opacity: 1;
+}
+.skill:hover{
+    transform: translateY(-10px);
+}
+#box1{
+    background-image: url(./media/java\ logo.jpeg);
+    background-size: cover;
+}
+#box2{
+    background-image: url(./media/html.jpeg);
+    background-size: cover;
+}
+#box3{
+    background-image: url(./media/css_logo.jpeg);
+    background-size: cover;
+}
+#box4{
+    background-image: url(./media/javascript.jpeg);
+    background-size: cover;
+}
+#box5{
+    background-image: url(./media/sql\ logo.jpeg);
+    background-size: cover;
+}
+#skills>a{
+    text-decoration: none;
+ color: #D25353;
+    height: max-content;
+    width: max-content;
+    position: absolute;
+    left: 25px;
+    top: 650px;
+}
+#about{
+    height: 100vh;
+    width: 100vw;
+    color: white;
+   display: flex;
+    
+}
+#about>.left{
+    flex-basis: 50%;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: start;
+    padding: 30px;
+    font-size: 20px;
+}
+#about>.left>p>b{
+     color: #D25353;
+}
+#about>.right{
+    flex-basis: 50%;
+}
+#about>p{
+    display: flex;
+    justify-content: start;
+}
+#about>.left>a{
+    text-decoration: none;
+    color: white;
+}
+#about>.right{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+#project{
+    display: flex;
+    height: calc(100vh - 100px);
+    width: 100vw;
+    color: white;
+}
+#project>.left{
+    flex-basis: 50%;
+   
+    display: grid;
+     grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px;
+   
+   
+}
+#project>.left>.box{
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+     background-position: top;
+     transition: all 0.5s ease;
+}
+#project>.left>.box:hover{
+      background-position: center;
+}
+
+ #bank1{
+    background-image: url(./media/bank_login.png);
+    background-size: cover;
+   
+    grid-column: span 2; 
+    
+}
+#bank2{
+    background-image: url(./media/user_details.png);
+    background-size: cover;
+ 
+   
+  
+    
+}
+#bank3{
+    background-image: url(./media/additon_detaisl.png);
+    background-size: cover;
+    
+} 
+#project>.right{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 30px;
+    font-size: 20px;
+}
+#project>.right>p>b,span{
+  color: #D25353;
+    
+}
+#project>.right>a{
+    color: white;
+    text-decoration: none;
+}
